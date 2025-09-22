@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Dashboard</h2>
+    <div class="welcome-card">
+        <h3>Bienvenido, {{ user.nombre }}!</h3>
+        <p>Email: {{ user.email }}</p>
+        <p>ID de usuario: {{ user.id }}</p>
+    </div>
+    <p>Esta es una página protegida que solo pueden ver usuarios autenticados.</p>
+</div>
+{% endblock %}

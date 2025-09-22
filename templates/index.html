@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Bienvenido al Sistema de Autenticación</h1>
+    <p>Un sistema seguro para gestionar usuarios con Flask y MySQL</p>
+    {% if not current_user.is_authenticated %}
+        <div class="cta-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">Iniciar Sesión</a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">Registrarse</a>
+        </div>
+    {% else %}
+        <div class="cta-buttons">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Ir al Dashboard</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
